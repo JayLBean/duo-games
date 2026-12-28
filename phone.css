@@ -447,7 +447,7 @@
     text-align: left;
     gap: 2%;
   }
-  .sync-cover {
+  .sync-card.sync-cover {
     min-height: 57dvh;
   }
   .sync-art,
@@ -457,7 +457,7 @@
     transform: none;
   }
   .sync-cover .sync-art {
-    width: 100%;
+    width: min(100%, 44dvh);
   }
   .sync-copy,
   .sync-cover .sync-copy {
