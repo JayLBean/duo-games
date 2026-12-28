@@ -1,0 +1,518 @@
+@media (max-width: 760px) {
+  .launchText > span {
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+  .launchText .pause {
+    font-size: 0;
+    display: block;
+    height: 0;
+  }
+  .launchText {
+    gap: 6px;
+  }
+  .roleCopy strong {
+    font-size: clamp(16px, 4.8vw, 23px);
+  }
+  .actPage .rolePick {
+    min-width: 0;
+  }
+  .optionGrid .optionPick strong {
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+  .actTag {
+    max-width: 100%;
+  }
+  .navBtn,
+  .bottom .btn,
+  .btn,
+  .plain {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (max-height: 710px) and (max-width: 500px) {
+  [data-trap-phase='judge'] .trapBoard {
+    padding-block: 14px 19px;
+  }
+  [data-trap-phase='judge'] .buddy {
+    display: none;
+  }
+  [data-trap-phase='judge'] .trapActions {
+    gap: 8px;
+  }
+  [data-trap-phase='judge'] .trapBoard h2 {
+    margin: 12px auto 7px;
+  }
+  body[data-view='acting'][data-step='ready'] #score {
+    margin-bottom: 10px;
+  }
+  .welcomeTicket .ticketArt {
+    padding-block: 9px;
+  }
+  .welcomeTicket .ticketMain {
+    padding: 10px 0 18px;
+  }
+  .welcomeTicket .ticketMain h2 {
+    margin-block: 7px;
+  }
+  .actPage .footline.actFilter {
+    margin-top: 8px;
+  }
+}
+/* A short, wide phone has room for a horizontal stage and a compact score in the header. */
+@media (min-width: 540px) and (max-height: 525px) and (orientation: landscape) {
+  header {
+    height: 55px;
+    padding: 0 3vw;
+    gap: 8px;
+  }
+  header .brand {
+    gap: 6px;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  header .partyIcon {
+    height: 32px;
+    width: 32px;
+  }
+  nav {
+    gap: 7px;
+  }
+  nav .navBtn,
+  nav .navBtn.square {
+    height: 41px;
+    width: 41px;
+    min-width: 0;
+    padding: 0;
+  }
+  nav .navBtn.full {
+    display: none;
+  }
+  nav .navBtn span {
+    display: none;
+  }
+  nav .navBtn svg {
+    width: 18px;
+    height: 18px;
+  }
+  body #board,
+  body[data-view='acting'] #board,
+  body[data-view='hub'] #board {
+    padding: 6px 4vw 14px;
+  }
+  .lobby {
+    width: 100%;
+    max-width: 920px;
+  }
+  .lobby h2 {
+    font-size: clamp(22px, 7.4dvh, 34px);
+    margin: 0 auto 4.5dvh;
+  }
+  .selection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3vw;
+  }
+  .launch {
+    padding: 3dvh 4%;
+    min-height: 0;
+    flex-direction: column;
+    gap: 1.6dvh;
+    text-align: center;
+  }
+  .launchPicture {
+    width: 23dvh;
+    max-width: 78%;
+  }
+  .launchText {
+    gap: 4px;
+  }
+  .launchText strong {
+    font-size: clamp(21px, 6dvh, 28px);
+  }
+  .launchText > span {
+    font-size: 12px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .launchText .pause {
+    display: inline;
+    font-size: inherit;
+  }
+  .goArrow {
+    width: 8.9dvh;
+    border-width: 2px;
+  }
+  body[data-view='acting'] #score,
+  .sync-score,
+  .trapScore {
+    position: absolute;
+    top: calc(27px + env(safe-area-inset-top));
+    left: 49%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 46vw;
+    align-items: center;
+  }
+  #score .face {
+    display: none;
+  }
+  #score .personText {
+    min-width: 0;
+  }
+  #score .person strong,
+  .trapPlayer b {
+    font-size: 13px;
+    max-width: 11vw;
+  }
+  #score .person small {
+    font-size: 11px;
+  }
+  #score .points {
+    gap: 8px;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  #score .points em,
+  .trapPlayer em {
+    font-size: 26px;
+  }
+  #score .round {
+    gap: 0;
+  }
+  #score .round b,
+  .trapScore strong,
+  .sync-score b {
+    font-size: 12px;
+    min-width: 56px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  #score .round small {
+    font-size: 11px;
+  }
+  .round .swap {
+    height: 23px;
+  }
+  .actPage,
+  .trapPage,
+  .sync-page {
+    width: 100%;
+    max-width: 870px;
+  }
+  .panel {
+    border-radius: 18px;
+  }
+  .ticket,
+  .trapBoard {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    text-align: left;
+    padding: 16px 0;
+    min-height: 56dvh;
+    grid-template-rows: auto;
+    gap: 0;
+  }
+  .ticketArt {
+    border-right: 2px dashed #0005;
+    border-bottom: 0;
+    padding: 0;
+    height: 100%;
+  }
+  .ticketArt .actorArt,
+  .trapBoard .buddy,
+  [data-trap-phase='judge'] .buddy {
+    display: block;
+    width: min(85%, 39dvh);
+    max-width: 86%;
+    justify-self: center;
+  }
+  .ticketMain,
+  .trapBody {
+    padding: 0 6%;
+    text-align: left;
+  }
+  .actTag,
+  .trapBadge,
+  .sync-badge {
+    min-height: 24px;
+    font-size: 12px;
+    padding: 3px 9px;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .ticket h2,
+  .trapBoard h2 {
+    font-size: 25px;
+    margin: 8px 0;
+  }
+  .ticket .secretWord,
+  .ticket .revealedWord,
+  [data-trap-phase='secret'] .trapBoard h2 {
+    font-size: 31px;
+  }
+  .ticketMain p,
+  .trapBoard p,
+  .ticketMain .wrongWord {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .actPage .actRow,
+  .ticketMain > .actRow,
+  .ticketMain > .btn,
+  .trapActions {
+    margin-top: 12px;
+  }
+  body[data-view='acting'] .actPage .btn.primary,
+  .actPage .btn.paper,
+  .trapActions .btn,
+  .sync-page .btn.primary,
+  .sync-confirm .btn {
+    min-height: 43px;
+    height: auto;
+    padding: 8px 15px;
+    font-size: 16px;
+    letter-spacing: 0;
+    box-shadow: 2px 3px var(--ink);
+  }
+  .ticket .actRow,
+  .trapActions {
+    justify-content: flex-start;
+  }
+  .actPage .stageHint,
+  body .actPage .footline,
+  .trapFoot,
+  .sync-foot {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .actPage .answerCaption {
+    margin-top: 8px;
+    justify-content: flex-start;
+  }
+  .sceneBoard {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    grid-template-rows: auto 1fr;
+    padding: 9px 15px 14px;
+    min-height: 51dvh;
+  }
+  .sceneTop {
+    grid-column: 1/-1;
+  }
+  .sceneInfo {
+    margin: auto 14px auto 0;
+  }
+  .sceneInfo h2 {
+    font-size: 25px;
+    margin: 0 0 5px;
+  }
+  .sceneInfo p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .casting {
+    border: 0;
+    padding: 0;
+  }
+  .castInstruction {
+    font-size: 14px;
+    margin: 0 0 6px;
+  }
+  .roleDuo {
+    gap: 10px;
+  }
+  .rolePick {
+    flex-direction: column;
+    min-height: 109px;
+    padding: 6px 4px;
+    text-align: center;
+    gap: 3px;
+    justify-content: center;
+  }
+  .rolePick > .icon {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 16px;
+  }
+  .rolePick .actorArt,
+  .rolePick .unsetRole {
+    width: 44px;
+    aspect-ratio: 1;
+  }
+  .roleCopy {
+    gap: 1px;
+  }
+  .roleCopy small {
+    font-size: 11px;
+  }
+  .roleCopy strong {
+    font-size: 16px;
+  }
+  .guessBoard {
+    padding: 8px 15px 16px;
+  }
+  .guessHeading {
+    gap: 12px;
+    margin-bottom: 9px;
+  }
+  .guessHeading .actorArt {
+    width: 56px;
+  }
+  .guessHeading > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .guessHeading h2 {
+    font-size: 21px;
+    margin: 0;
+  }
+  .optionGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+  }
+  .optionPick {
+    padding: 8px 5px;
+    min-height: 15dvh;
+    justify-content: center;
+  }
+  .optionPick strong {
+    font-size: 19px;
+  }
+  .letter,
+  .optionMark {
+    position: absolute;
+    top: 4px;
+    font-size: 13px;
+    width: 15px;
+    height: 15px;
+  }
+  .letter {
+    left: 4px;
+  }
+  .optionMark {
+    right: 6px;
+  }
+  .optionMark svg {
+    width: 15px;
+    height: 15px;
+  }
+  .trapPlayer {
+    gap: 6px;
+  }
+  .trapActions:has(.vote) {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .trapActions .vote {
+    font-size: 14px;
+    min-height: 41px;
+  }
+  [data-trap-phase='judge'] .trapBoard {
+    padding-block: 9px;
+  }
+  [data-trap-phase='judge'] .trapBadge {
+    display: none;
+  }
+  .trapPage .plain {
+    min-height: 36px;
+  }
+  .sync-page {
+    --sync-gap: 11px;
+  }
+  .sync-score,
+  .sync-score strong.sync-empty {
+    font-size: 13px;
+  }
+  .sync-score > div {
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .sync-score strong {
+    font-size: 21px;
+  }
+  .sync-card,
+  .sync-cover {
+    grid-template-columns: 1fr 24%;
+    grid-template-rows: auto;
+    min-height: 32dvh;
+    padding: 10px 4%;
+    text-align: left;
+    gap: 2%;
+  }
+  .sync-cover {
+    min-height: 57dvh;
+  }
+  .sync-art,
+  .sync-cover .sync-art {
+    grid-area: 1/2;
+    width: min(100%, 28dvh);
+    transform: none;
+  }
+  .sync-cover .sync-art {
+    width: 100%;
+  }
+  .sync-copy,
+  .sync-cover .sync-copy {
+    grid-area: 1/1;
+  }
+  .sync-copy h2,
+  .sync-cover .sync-copy h2 {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 5px 0;
+  }
+  .sync-copy p {
+    font-size: 13px;
+  }
+  .sync-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .sync-choice {
+    min-height: 65px;
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .sync-choice strong {
+    font-size: 15px;
+  }
+  .sync-letter {
+    height: 32px;
+    width: 32px;
+    font-size: 18px;
+  }
+  .sync-person {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .sync-cover .sync-badge {
+    margin: 0;
+  }
+  .sync-cover .sync-copy > .btn,
+  .sync-confirm {
+    margin-top: 13px;
+  }
+  .categoryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .categoryGrid label {
+    font-size: 13px;
+    padding: 8px 6px;
+    gap: 6px;
+  }
+  .modalHead,
+  .bottom {
+    padding-block: 9px;
+  }
+  .body {
+    padding-block: 9px;
+  }
+}

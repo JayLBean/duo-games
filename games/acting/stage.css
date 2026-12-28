@@ -1,0 +1,777 @@
+/* Theater stage and role cards */
+:root {
+  --mint: #8ce0bf;
+  --softyellow: #ffe37e;
+}
+#stage:focus {
+  outline: none;
+}
+.partyIcon {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  width: 46px;
+  transform: rotate(-8deg);
+  color: var(--ink);
+}
+.partyIcon svg {
+  width: 100%;
+  height: 100%;
+}
+.partyIcon:before {
+  content: '';
+  position: absolute;
+  inset: 5px 0;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 50% 45% 48% 50%;
+  z-index: -1;
+}
+[data-view='acting'] .partyIcon:before {
+  background: var(--mint);
+  inset: 0;
+  border-radius: 50%;
+}
+[data-view='acting'] .partyIcon svg {
+  width: 80%;
+  height: 80%;
+}
+.actTag,
+.castInstruction,
+.answerCaption {
+  font-size: 15px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.actorArt {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  background: url('__ACTORS__') 0 50%/200% 100% no-repeat;
+  flex: none;
+  pointer-events: none;
+}
+.actorArt.detective {
+  background-position: 100% 50%;
+}
+@media (hover: hover) {
+  .optionPick[aria-pressed='false']:hover,
+  .rolePick.waitingRole:hover {
+    background: #fff2b5;
+    transform: translateY(-2px);
+  }
+}
+body[data-view='acting'] #board {
+  padding: clamp(14px, 3.4dvh, 42px) 24px 28px;
+}
+body[data-view='acting'] #score {
+  margin-bottom: clamp(24px, 4.5dvh, 60px);
+}
+body[data-view='acting'][data-step='ready'] #score {
+  margin-bottom: clamp(36px, 7dvh, 86px);
+}
+[data-view='acting'] .face {
+  background: var(--red);
+}
+[data-view='acting'] .p1 .face {
+  background: var(--blue);
+}
+.actPage {
+  width: min(880px, 100%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.ticket {
+  background: var(--mint);
+  isolation: isolate;
+  width: 100%;
+  min-height: clamp(310px, 43dvh, 440px);
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  padding: clamp(28px, 4dvh, 48px) 0;
+  align-items: stretch;
+}
+.ticketArt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-right: 2px dashed #19191573;
+  position: relative;
+}
+.ticketArt .actorArt {
+  width: 85%;
+  max-width: 30dvh;
+  transform: rotate(-6deg);
+}
+.ticketMain {
+  padding: 5px 7.5%;
+  align-self: center;
+  min-width: 0;
+}
+.ticket h2 {
+  font-size: clamp(36px, 4.1vw, 53px);
+  line-height: 1.28;
+  margin: 14px 0 12px;
+  letter-spacing: 0.015em;
+}
+.ticket .secretWord,
+.ticket .revealedWord {
+  font-size: clamp(45px, 5.2vw, 66px);
+  line-height: 1.24;
+}
+.ticketMain p {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.65;
+  font-weight: 650;
+}
+.actTag {
+  display: inline-flex;
+  font-size: 15px;
+  min-height: 32px;
+  line-height: 1.4;
+  border: 2px solid var(--ink);
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--paper);
+}
+.ticketMain > .btn,
+.ticketMain > .actRow {
+  margin-top: clamp(24px, 4dvh, 42px);
+}
+.actRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: clamp(24px, 3.8dvh, 44px);
+}
+.actRow .btn.paper {
+  padding: 10px 17px;
+  min-height: 48px;
+}
+.ticket .actRow {
+  justify-content: start;
+}
+.actPage .btn.primary {
+  min-width: 0 !important;
+  padding-inline: 26px;
+  letter-spacing: 0.03em;
+}
+.actPage .btn.primary:disabled {
+  background: #eeeadd;
+  box-shadow: 2px 2px var(--ink);
+  color: #706b60;
+  opacity: 0.88;
+}
+.actPage .stageHint {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--dim);
+  font-weight: 600;
+}
+.actPage .actFilter {
+  margin-top: 26px;
+}
+.secretTicket {
+  background: #ffab8e;
+}
+.secretTicket .actTag {
+  background: var(--ink);
+  color: var(--paper);
+}
+.winTicket.victory {
+  background: #ffe583;
+}
+.winTicket.nearly {
+  background: #b7c4ff;
+}
+.actPage .answerCaption {
+  margin: 22px 0 0;
+}
+.ticket .revealedWord {
+  margin-top: 1px;
+}
+.ticketMain .wrongWord {
+  font-size: 16px;
+  margin-bottom: 8px;
+  font-weight: 750;
+}
+.sceneBoard,
+.guessBoard {
+  isolation: isolate;
+  width: min(830px, 100%);
+  padding: 24px clamp(25px, 3.4vw, 45px) clamp(32px, 4dvh, 45px);
+  background: var(--mint);
+}
+.sceneBoard.onAir {
+  background: var(--softyellow);
+}
+.sceneTop,
+.filterIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sceneInfo {
+  margin: clamp(13px, 2.5dvh, 32px) auto clamp(16px, 3.5dvh, 40px);
+  text-align: center;
+  max-width: 655px;
+}
+.sceneInfo h2 {
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.sceneInfo p {
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 650;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.casting {
+  border-top: 2px dashed #19191569;
+  padding-top: clamp(14px, 2.65dvh, 30px);
+}
+.castInstruction {
+  justify-content: center;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+.roleDuo,
+.optionGrid,
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.rolePick,
+.optionPick {
+  background: var(--paper);
+  padding: 15px 17px;
+  font-weight: 750;
+  white-space: normal;
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  gap: 11px;
+  text-align: left;
+  align-items: center;
+  min-width: 0;
+  border: 2.5px solid var(--ink);
+  box-shadow: 2.5px 3px var(--ink);
+  border-radius: 19px;
+}
+.rolePick {
+  min-height: clamp(105px, 14dvh, 148px);
+}
+.roleCopy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.roleCopy strong,
+.optionPick strong {
+  font: 900 clamp(22px, 2vw, 29px)/1.3 var(--bold);
+}
+.roleCopy small {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rolePick.roleA {
+  background: #ffab8e;
+}
+.rolePick.roleB {
+  background: #b6c5ff;
+}
+.rolePick .actorArt,
+.unsetRole {
+  width: 28%;
+  max-width: 92px;
+}
+.unsetRole {
+  display: grid;
+  place-items: center;
+}
+.unsetRole svg {
+  width: 46%;
+  height: auto;
+}
+.rolePick > .icon {
+  margin-left: auto;
+  width: 21px;
+}
+.guessBoard {
+  background: #b4c1ff;
+  padding-top: 17px;
+}
+.guessHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  margin: 0 auto clamp(16px, 3dvh, 32px);
+}
+.guessHeading .actorArt {
+  width: clamp(96px, 13dvh, 138px);
+}
+.guessHeading h2 {
+  font-size: clamp(26px, 3.25vw, 40px);
+  line-height: 1.3;
+  margin-top: 9px;
+}
+.optionGrid {
+  gap: clamp(12px, 2dvh, 21px) 20px;
+}
+.optionPick {
+  justify-content: space-between;
+  text-align: center;
+  padding: 11px 18px;
+  gap: 5px;
+  min-height: clamp(65px, 9.7dvh, 95px);
+}
+.letter {
+  font:
+    400 23px/1 Lilita,
+    sans-serif;
+  color: #665f55;
+  width: 1.25em;
+}
+.optionMark {
+  display: flex;
+  justify-content: center;
+  width: 28px;
+  opacity: 0;
+}
+.optionPick[aria-pressed='true'] {
+  background: var(--yellow);
+  box-shadow: none;
+  transform: translate(2px, 3px);
+}
+.optionPick[aria-pressed='true'] .optionMark {
+  opacity: 1;
+}
+.optionPick[aria-pressed='true'] .letter {
+  color: var(--ink);
+}
+.actRules .actorArt {
+  width: 22%;
+}
+.actRules .rulePic {
+  gap: 10px;
+}
+.actRules strong {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.filterIntro {
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.categoryGrid {
+  gap: 12px;
+}
+.categoryGrid label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 14px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.categoryGrid label:has(:checked) {
+  background: var(--mint);
+}
+.categoryGrid small {
+  margin-left: auto;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actPage {
+    animation: enter 0.24s ease-out;
+  }
+  .optionPick {
+    animation: pickIn 0.19s ease-out backwards;
+  }
+  .optionPick:nth-child(3),
+  .optionPick:nth-child(4) {
+    animation-delay: 0.045s;
+  }
+  .optionPick:nth-child(5),
+  .optionPick:nth-child(6) {
+    animation-delay: 0.09s;
+  }
+  @keyframes pickIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (min-width: 761px) and (max-height: 780px) {
+  body[data-view='acting'] #board {
+    padding: 10px 20px 17px;
+  }
+  body[data-view='acting'] #score {
+    margin-bottom: 20px;
+  }
+  .sceneBoard,
+  .guessBoard {
+    padding-block: 15px 23px;
+  }
+  .actRow {
+    margin-top: 22px;
+  }
+  .actPage .stageHint {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+  .sceneInfo {
+    margin: 12px auto 16px;
+  }
+  .sceneInfo h2 {
+    font-size: 36px;
+    margin-bottom: 5px;
+  }
+  .casting {
+    padding-top: 11px;
+  }
+  .castInstruction {
+    margin-bottom: 9px;
+  }
+  .rolePick {
+    min-height: 99px;
+    padding-block: 10px;
+  }
+  .ticket {
+    min-height: 305px;
+  }
+  .optionPick {
+    min-height: 62px;
+  }
+}
+@media (min-width: 761px) and (max-width: 870px) {
+  .ticket {
+    grid-template-columns: 33% auto;
+  }
+  .ticketMain {
+    padding-inline: 5%;
+  }
+  .ticket .actRow .btn.primary {
+    font-size: 18px;
+    min-width: 0;
+    padding: 10px 18px;
+  }
+  .ticket .actRow .btn.paper {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .partyIcon {
+    width: 38px;
+    height: 38px;
+  }
+  body[data-view='acting'] #board {
+    padding: clamp(10px, 2.25dvh, 26px) 5vw 30px;
+  }
+  body[data-view='acting'] #score,
+  body[data-view='acting'][data-step='ready'] #score {
+    margin-bottom: clamp(21px, 3.8dvh, 38px);
+  }
+  .actPage {
+    max-width: 495px;
+  }
+  .ticket {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 0;
+    text-align: center;
+    padding: 0 clamp(16px, 4.6vw, 25px);
+  }
+  .ticketArt {
+    padding: clamp(17px, 3dvh, 32px) 0;
+    border: 0;
+    border-bottom: 2px dashed #19191573;
+  }
+  .ticketArt .actorArt {
+    width: clamp(116px, 23dvh, 222px);
+    max-width: 70%;
+  }
+  .ticketMain {
+    padding: clamp(18px, 3dvh, 29px) 0 clamp(23px, 3.8dvh, 35px);
+  }
+  .ticket h2 {
+    font-size: clamp(28px, 7.8vw, 40px);
+    margin: 10px 0;
+    line-height: 1.25;
+  }
+  .ticket .secretWord,
+  .ticket .revealedWord {
+    font-size: clamp(34px, 10vw, 52px);
+  }
+  .actTag {
+    font-size: 13px;
+    padding: 3px 11px;
+    min-height: 29px;
+  }
+  .actTag svg {
+    width: 17px;
+    height: 17px;
+  }
+  .ticketMain p {
+    font-size: 15px;
+  }
+  .ticketMain > .btn,
+  .ticketMain > .actRow {
+    margin-top: 22px;
+  }
+  .actRow {
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .ticket .actRow {
+    justify-content: center;
+  }
+  body[data-view='acting'] .actPage .btn.primary {
+    font-size: 18px;
+    min-width: 0;
+    padding-inline: 20px;
+    height: 55px;
+  }
+  .actRow .btn.paper {
+    min-height: 45px;
+    padding: 9px 13px;
+    font-size: 15px;
+  }
+  .actPage .stageHint {
+    font-size: 13px;
+    margin-top: 17px;
+    max-width: 92%;
+  }
+  .actPage .actFilter {
+    margin-top: 16px;
+  }
+  .ticketMain .answerCaption {
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .sceneBoard,
+  .guessBoard {
+    padding: 16px 15px 22px;
+  }
+  .sceneInfo {
+    margin: 22px auto 25px;
+  }
+  .sceneInfo h2 {
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  .sceneInfo p {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .casting {
+    padding-top: 17px;
+  }
+  .castInstruction {
+    font-size: 15px;
+    text-align: center;
+  }
+  .roleDuo,
+  .optionGrid {
+    gap: 12px;
+  }
+  .rolePick {
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 4px 14px;
+    text-align: center;
+    gap: 7px;
+    min-height: 150px;
+    border-radius: 14px;
+  }
+  .roleCopy small {
+    font-size: 12px;
+  }
+  .roleCopy strong {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .rolePick .actorArt,
+  .unsetRole {
+    width: clamp(57px, 9dvh, 88px);
+    aspect-ratio: 1;
+  }
+  .rolePick > .icon {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 17px;
+  }
+  .guessHeading {
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+  .guessHeading .actorArt {
+    width: 26%;
+  }
+  .guessHeading h2 {
+    font-size: clamp(18px, 5.2vw, 27px);
+    margin-top: 7px;
+  }
+  .optionGrid {
+    row-gap: 16px;
+  }
+  .optionPick {
+    min-height: clamp(68px, 11.4dvh, 97px);
+    padding: 10px 6px;
+    gap: 0;
+    border-radius: 14px;
+    justify-content: center;
+  }
+  .optionPick strong {
+    font-size: clamp(19px, 5.2vw, 25px);
+  }
+  .optionMark,
+  .letter {
+    position: absolute;
+    top: 6px;
+    height: 14px;
+    width: 14px;
+  }
+  .optionMark {
+    right: 6px;
+  }
+  .letter {
+    left: 6px;
+    font-size: 15px;
+  }
+  .optionMark svg {
+    width: 15px;
+    height: 15px;
+  }
+  .categoryGrid label {
+    padding: 11px 9px;
+    gap: 6px;
+  }
+  .actRules strong {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+}
+@media (max-width: 480px) {
+  .ticket .actRow {
+    gap: 9px;
+  }
+  body[data-view='acting'] .ticket .actRow .btn.primary {
+    font-size: 16px;
+    gap: 6px;
+    padding-inline: 12px;
+    letter-spacing: 0;
+  }
+  .ticket .actRow .btn.primary svg {
+    width: 20px;
+  }
+  .ticket .actRow .btn.paper {
+    font-size: 14px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .ticket .actRow .btn.paper svg {
+    width: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .partyIcon {
+    height: 30px;
+    width: 30px;
+  }
+  .actPage .stageHint {
+    max-width: 100%;
+  }
+  .sceneBoard,
+  .guessBoard {
+    padding-inline: 11px;
+  }
+  .roleDuo,
+  .optionGrid {
+    gap: 12px 9px;
+  }
+  .roleCopy small {
+    font-size: 11px;
+  }
+  .guessHeading h2 {
+    font-size: 17px;
+  }
+  .categoryGrid {
+    gap: 8px;
+  }
+  .categoryGrid label {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+  .categoryGrid small {
+    font-size: 11px;
+  }
+  body[data-view='acting'] .ticket .actRow .btn.primary {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .ticket .actRow .btn.paper {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 760px) and (max-height: 715px) {
+  body[data-view='acting'] #score,
+  body[data-view='acting'][data-step='ready'] #score {
+    margin-bottom: 20px;
+  }
+  .ticketArt {
+    padding-block: 13px;
+  }
+  .ticketArt .actorArt {
+    width: 19dvh;
+  }
+  .ticketMain {
+    padding-block: 15px 18px;
+  }
+  .ticketMain > .btn,
+  .ticketMain > .actRow {
+    margin-top: 14px;
+  }
+  .sceneInfo {
+    margin: 13px auto 15px;
+  }
+  .sceneInfo h2 {
+    margin-bottom: 5px;
+  }
+  .sceneInfo p {
+    font-size: 15px;
+  }
+  .rolePick {
+    min-height: 119px;
+    padding-block: 9px;
+  }
+  .actRow {
+    margin-top: 19px;
+  }
+  .casting {
+    padding-top: 12px;
+  }
+  .castInstruction {
+    margin-bottom: 10px;
+  }
+  .actPage .stageHint {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  .guessHeading {
+    margin-bottom: 16px;
+  }
+}

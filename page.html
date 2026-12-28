@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="一部手机，两个人，随时开一局。即兴表演、默契问答和聊天小游戏。">
+<meta name="theme-color" content="#fff9e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#232323" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="双人派对">
+<link rel="icon" href="data:image/svg+xml;base64,__ICON__">
+<title>双人派对 · 双人小游戏</title>
+<style>__STYLE__</style>
+</head>
+<body data-view="hub">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">__ICONS__</svg>
+<header>
+  <div class="brand"><h1>双人派对</h1></div>
+  <nav aria-label="游戏菜单" id="nav"></nav>
+</header>
+<main id="board">
+  <section id="score" aria-label="游戏计分"></section>
+  <div id="stage" tabindex="-1"></div>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请使用启用 JavaScript 的浏览器打开本页。</noscript>
+<script>
+'use strict';
+__LOGIC__
+</script>
+<!--
+__CREDITS__
+-->
+</body>
+</html>

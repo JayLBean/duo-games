@@ -1,0 +1,480 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+#board {
+  padding: 18px 5vw 30px;
+}
+#score:empty {
+  display: none;
+}
+.buddy {
+  position: relative;
+  flex: none;
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+  user-select: none;
+  background-position: 0 0;
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  background-image: url('__FRIENDS__');
+}
+.buddy-acting,
+.buddy-trap {
+  background-image: url('__ACTORS__');
+  background-size: 200% 100%;
+}
+.buddy-trap {
+  background-position: 100% 0;
+}
+.buddy-sync {
+  background-position: 0 0;
+}
+.buddy-mark {
+  background-position: 100% 100%;
+}
+[data-view='hub'] .brand .buddy {
+  width: 56px;
+}
+[data-view='hub'] .partyIcon:before {
+  background: var(--yellow);
+  border-radius: 50%;
+  inset: 1px;
+}
+[data-view='sync'] .partyIcon:before,
+[data-view='trap'] .partyIcon:before {
+  background: var(--red);
+  inset: 0;
+  border-radius: 50%;
+}
+[data-view='trap'] .partyIcon:before {
+  background: var(--blue);
+}
+[data-view='sync'] .partyIcon svg,
+[data-view='trap'] .partyIcon svg {
+  width: 70%;
+  height: 70%;
+}
+.detailRules {
+  white-space: pre-line;
+}
+.rulePic .buddy {
+  width: 104px;
+}
+.shareBox {
+  text-align: center;
+}
+.shareBox img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 15px;
+  border: var(--edge);
+  border-radius: 16px;
+}
+.shareBox p {
+  font-size: 19px;
+  font-weight: 800;
+}
+.shareBox a {
+  display: inline-block;
+  color: #4c4942;
+  font-size: 15px;
+  margin: 7px auto 0;
+  overflow-wrap: anywhere;
+}
+.selectedCount {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 700;
+}
+.filterIntro .plain {
+  min-height: 44px;
+}
+[data-view='hub'] #board {
+  padding: clamp(30px, 7dvh, 95px) 4vw 35px;
+}
+.lobby {
+  width: min(1140px, 100%, 147dvh);
+  margin: auto;
+}
+.lobby h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  font-size: clamp(36px, min(5vw, 7dvh), 66px);
+  margin: 0 auto clamp(38px, 6.9dvh, 77px);
+  line-height: 1.25;
+  transform: rotate(-2deg) skewX(-6deg);
+  text-align: center;
+}
+.lobby h2 svg {
+  width: 0.54em;
+  height: 0.54em;
+  color: var(--yellow);
+  stroke: var(--ink);
+  stroke-width: 20px;
+  transform: skewX(6deg) rotate(-13deg);
+}
+.lobby h2 svg:last-child {
+  transform: rotate(11deg);
+  margin-left: -0.4em;
+}
+.selection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 41px);
+}
+.launch {
+  display: flex;
+  isolation: isolate;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transform: rotate(var(--tilt));
+  background: var(--card);
+  padding: 8% 4%;
+  gap: clamp(13px, 2.1dvh, 24px);
+  transition:
+    transform 0.19s ease-out,
+    box-shadow 0.19s ease-out;
+  touch-action: manipulation;
+}
+.launch-acting {
+  --card: var(--mint);
+  --tilt: -2.6deg;
+}
+.launch-sync {
+  --card: #ffa28b;
+  --tilt: 1.2deg;
+}
+.launch-trap {
+  --card: #adbbff;
+  --tilt: 2.6deg;
+}
+.launchPicture {
+  display: block;
+  width: min(80%, 28dvh);
+}
+.launchPicture .buddy {
+  width: 100%;
+}
+.launchText {
+  display: grid;
+  gap: 7px;
+}
+.launchText strong {
+  font: 900 clamp(29px, min(3.25vw, 5dvh), 48px)/1.25 var(--bold);
+  letter-spacing: 0.025em;
+}
+.launchText > span {
+  font-size: clamp(13px, 1.12vw, 17px);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.goArrow {
+  margin-top: auto;
+  width: clamp(48px, 4.6vw, 61px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--yellow);
+  border: var(--edge);
+  box-shadow: 2px 3px var(--ink);
+  border-radius: 50%;
+  transition: transform 0.18s;
+}
+.goArrow svg {
+  width: 61%;
+  height: 61%;
+}
+.launch:focus-visible {
+  outline: 4px solid #2557cc;
+  outline-offset: 6px;
+}
+.launch:active {
+  transform: translateY(4px);
+  box-shadow: 1px 1px var(--ink);
+}
+@media (hover: hover) {
+  .launch:hover {
+    transform: rotate(0) translateY(-7px);
+    box-shadow: 5px 10px var(--ink);
+  }
+  .launch:hover .goArrow {
+    transform: rotate(-27deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobby {
+    animation: enter 0.27s ease-out;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: 66px;
+    padding: 6px 4.6vw 0;
+  }
+  .navBtn {
+    height: 43px;
+    min-width: 43px;
+  }
+  .navBtn.square {
+    width: 43px;
+  }
+  .backHub {
+    padding: 0;
+  }
+  .backHub span {
+    display: none;
+  }
+  .circle {
+    width: 42px;
+    height: 42px;
+  }
+  .swap {
+    position: relative;
+    min-width: 44px;
+    height: 28px;
+  }
+  .swap::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0;
+  }
+  .swap svg {
+    height: 20px;
+  }
+  [data-view='hub'] #board {
+    padding: clamp(14px, 3dvh, 35px) 5.6vw 27px;
+  }
+  .lobby {
+    width: 100%;
+    max-width: 510px;
+  }
+  .lobby h2 {
+    font-size: clamp(31px, min(9vw, 5.4dvh), 47px);
+    margin-bottom: clamp(24px, 4.3dvh, 42px);
+  }
+  .selection {
+    grid-template-columns: 1fr;
+    gap: clamp(16px, 2.8dvh, 30px);
+  }
+  .launch {
+    flex-direction: row;
+    text-align: left;
+    min-height: clamp(119px, 20.5dvh, 203px);
+    padding: 9px 4.4%;
+    gap: 3%;
+  }
+  .launch-acting {
+    --tilt: -1.8deg;
+  }
+  .launch-sync {
+    --tilt: 1.6deg;
+  }
+  .launch-trap {
+    --tilt: -1.35deg;
+  }
+  .launchPicture {
+    width: 32%;
+    max-width: 18dvh;
+  }
+  .launchText {
+    flex: 1;
+    gap: 4px;
+  }
+  .launchText strong {
+    font-size: clamp(23px, 6.7vw, 33px);
+    letter-spacing: 0.01em;
+  }
+  .launchText > span {
+    font-size: clamp(13px, 3.5vw, 16px);
+    text-wrap: balance;
+  }
+  .goArrow {
+    flex: none;
+    margin: auto 0;
+    width: clamp(36px, 10vw, 50px);
+    border-width: 2px;
+    box-shadow: 1px 2px var(--ink);
+  }
+  .shareBtn {
+    padding-inline: 11px;
+  }
+  .peopleBtn {
+    padding: 0;
+  }
+  .peopleBtn span {
+    display: none;
+  }
+  body[data-view='acting'] .actPage .btn.primary {
+    min-height: 50px;
+  }
+  .actFilter .plain,
+  .sceneTop .plain,
+  .toggle,
+  .bottom .btn,
+  .settings .warn {
+    min-height: 44px;
+  }
+  .categoryGrid {
+    gap: 8px;
+  }
+  .categoryGrid label {
+    min-height: 46px;
+    padding-block: 9px;
+  }
+  .filterIntro {
+    margin-bottom: 7px;
+  }
+  dialog {
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 30px);
+  }
+  dialog .modalHead {
+    padding-block: 12px;
+  }
+  .actTag,
+  .ticket h2,
+  .roleCopy,
+  .sceneInfo,
+  .stageHint,
+  .guessHeading,
+  .actRules,
+  .personText {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  #score {
+    max-width: 100%;
+    gap: 3vw;
+  }
+  .person {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .points {
+    flex-shrink: 0;
+  }
+  .person strong {
+    max-width: min(18vw, 100%);
+  }
+  .actPage .stageHint {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 370px) {
+  header {
+    height: 58px;
+    padding-inline: 4vw;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .partyIcon {
+    width: 30px;
+    height: 30px;
+  }
+  .navBtn {
+    font-size: 13px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 9px;
+  }
+  .navBtn.square,
+  .backHub,
+  .peopleBtn {
+    padding: 0;
+    width: 42px;
+  }
+  .launch {
+    gap: 3%;
+    padding: 9px 3.8%;
+    min-height: clamp(104px, 20dvh, 144px);
+  }
+  .launchPicture {
+    width: 31%;
+  }
+  .launchText > span {
+    font-size: 12px;
+  }
+  .launchText strong {
+    font-size: 22px;
+  }
+  .goArrow {
+    width: 33px;
+  }
+  .actRow .btn {
+    padding-inline: 10px;
+  }
+  .filterIntro,
+  .selectedCount {
+    font-size: 13px;
+  }
+}
+@media (max-height: 645px) and (max-width: 760px) {
+  [data-view='hub'] #board {
+    padding-top: 12px;
+  }
+  .lobby h2 {
+    font-size: 29px;
+    margin-bottom: 21px;
+  }
+  .selection {
+    gap: 16px;
+  }
+  .launch {
+    min-height: 18.8dvh;
+  }
+  .launchPicture {
+    max-width: 16dvh;
+  }
+  body[data-view='acting'] #board {
+    padding-block: 6px 14px;
+  }
+  body[data-view='acting'] #score,
+  body[data-view='acting'][data-step='ready'] #score {
+    margin-bottom: 14px;
+  }
+  .actPage .stageHint {
+    font-size: 12px;
+  }
+  .ticketArt .actorArt {
+    width: 17dvh;
+  }
+  .ticket h2 {
+    font-size: 25px;
+  }
+  .ticket .secretWord,
+  .ticket .revealedWord {
+    font-size: 32px;
+    margin-block: 6px;
+  }
+  .guessBoard,
+  .sceneBoard {
+    padding-block: 10px 14px;
+  }
+  .optionPick {
+    min-height: 61px;
+  }
+  .rolePick {
+    min-height: 106px;
+  }
+  .sceneInfo {
+    margin: 7px auto 9px;
+  }
+  .casting {
+    padding-top: 7px;
+  }
+  body[data-view='acting'] .actPage .btn.primary {
+    height: 49px;
+    min-height: 49px;
+  }
+}
